@@ -4,23 +4,23 @@ Website ini tetap berupa static site untuk Cloudflare Pages/Workers. File publik
 - `public/index.html`: katalog bilingual, detail produk, formulir pembeli/pemasok.
 - `public/admin.html`: dashboard login, kelola katalog, tinjau pengajuan pembeli dan penawaran pemasok.
 - `public/config.js`: URL proyek Supabase dan publishable key (boleh ada di browser; jangan pernah memasukkan secret/service_role key).
-- `supabase/migrations/20261209000000_mpc_catalog_and_admin.sql`: skema tabel, RLS, dan seed 34 produk.
+- `supabase/migrations/20261209000100_create_mpc_catalog.sql`: skema tabel, RLS, dan seed 34 produk.\n- `supabase/migrations/20261209000200_add_admin_allowlist_api.sql`: pemeriksaan akses admin.
 
 ## Penting: gunakan proyek Supabase khusus
 
-Jangan gunakan proyek Supabase lain yang sudah ada untuk aplikasi berbeda. Buat proyek baru khusus Mitra Perantara Komoditi setelah organisasi dan biaya disetujui.
+Proyek khusus Mitra Perantara Komoditi sudah tersedia. Jangan gunakan proyek Supabase lain untuk aplikasi ini.
 
 ## Langkah konfigurasi setelah proyek Supabase khusus dibuat
 
-1. Jalankan SQL migration di atas melalui Supabase SQL Editor.
+1. Database khusus sudah dibuat dan migrasi katalog telah diterapkan. File migrasi disimpan di repository untuk dokumentasi dan pengembangan berikutnya.
 2. Di Supabase Authentication, buat akun admin dengan email dan password milik pengelola.
 3. Salin UUID user admin dari Authentication > Users.
 4. Jalankan SQL berikut di SQL Editor dengan UUID akun admin:
    ```sql
-   insert into private.mpc_admins (user_id)
+   insert into public.mpc_admins (user_id)
    values ('GANTI_DENGAN_UUID_USER_ADMIN');
    ```
-5. Ambil Project URL dan publishable key dari Project Settings > API Keys.
+5. Proyek sudah dikonfigurasi pada `public/config.js` menggunakan Project URL dan publishable key. Jangan mengganti key tersebut dengan secret/service_role key.
 6. Isi `public/config.js`:
    ```js
    window.MPC_CONFIG = {
