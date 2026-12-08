@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mitra Perantara Komoditi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #183b30;
+      background: #f7f8f3;
+    }
+    header {
+      padding: 22px 8%;
+      background: #174d3b;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+    .hero {
+      padding: 100px 10%;
+      background: #e9efdf;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      max-width: 750px;
+      line-height: 1.15;
+    }
+    .hero p {
+      max-width: 600px;
+      line-height: 1.8;
+      color: #53665c;
+    }
+    .button {
+      display: inline-block;
+      background: #174d3b;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 15px;
+    }
+    section { padding: 65px 10%; }
+    h2 { font-size: 30px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid #e1e7dc;
+    }
+    .card p { color: #66756c; line-height: 1.7; }
+    .contact {
+      background: #174d3b;
+      color: white;
+    }
+    footer {
+      padding: 25px;
+      text-align: center;
+      background: #102f27;
+      color: white;
+    }
+    @media(max-width:600px) {
+      header { align-items: flex-start; }
+      nav { display: flex; flex-wrap: wrap; gap: 12px; }
+      nav a { margin: 0; }
+      .hero { padding: 65px 7%; }
+      section { padding: 50px 7%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong>MITRA PERANTARA KOMODITI</strong>
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#komoditas">Komoditas</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Menghubungkan Peluang Bisnis Komoditas Indonesia</h1>
+  <p>
+    Mitra Perantara Komoditi membantu mempertemukan
+    pemasok dan pembeli melalui kemitraan bisnis
+    yang profesional, transparan, dan berkelanjutan.
+  </p>
+  <a class="button" href="#kontak">Hubungi Kami</a>
+</div>
+
+<section id="tentang">
+  <h2>Profil Perusahaan</h2>
+  <p>
+    Mitra Perantara Komoditi merupakan platform
+    penghubung antara pemasok dan pembeli komoditas.
+    Kami mendukung penjajakan kerja sama, komunikasi
+    bisnis, dan koordinasi kebutuhan perdagangan komoditas.
+  </p>
+</section>
+
+<section id="komoditas">
+  <h2>Daftar Komoditas</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Hasil Pertanian</h3>
+      <p>Beras, jagung, dan berbagai hasil pertanian.</p>
+    </div>
+    <div class="card">
+      <h3>Perkebunan</h3>
+      <p>Kopi, kakao, kelapa, dan komoditas perkebunan.</p>
+    </div>
+    <div class="card">
+      <h3>Komoditas Industri</h3>
+      <p>Penjajakan kebutuhan bahan baku industri.</p>
+    </div>
+  </div>
+</section>
+
+<section id="layanan">
+  <h2>Layanan Kami</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Perantara Komoditas</h3>
+      <p>Mempertemukan pemasok dan calon pembeli.</p>
+    </div>
+    <div class="card">
+      <h3>Penjajakan Kerja Sama</h3>
+      <p>Membantu komunikasi kebutuhan dan penawaran.</p>
+    </div>
+    <div class="card">
+      <h3>Koordinasi Bisnis</h3>
+      <p>Mendukung proses komunikasi antarmitra.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="contact">
+  <h2>Hubungi Kami</h2>
+  <p>
+    Tertarik menjalin kerja sama?
+    Silakan hubungi tim Mitra Perantara Komoditi.
+  </p>
+  <a class="button" href="mailto:emailanda@example.com">
+    Kirim Email
+  </a>
+</section>
+
+<footer>
+  © 2026 Mitra Perantara Komoditi
+</footer>
+
+</body>
+</html>
