@@ -28,7 +28,7 @@ Proyek khusus Mitra Perantara Komoditi sudah tersedia. Jangan gunakan proyek Sup
    - Pengunjung dapat mengirim pengajuan pembeli dan penawaran pemasok.
    - Akun admin yang terdaftar dapat mengubah katalog dan membaca pengajuan/penawaran.
    - Harga pemasok tidak dapat dibaca oleh pengunjung publik.
-8. Setelah seluruh pengujian lolos, gabungkan branch ke main untuk rilis.
+7. Setelah seluruh pengujian lolos, gabungkan branch ke main untuk rilis.
 
 ## Perilaku formulir
 
