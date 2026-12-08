@@ -4,168 +4,370 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mitra Perantara Komoditi</title>
+  <meta name="theme-color" content="#123d30">
+  <meta name="description" content="Mitra Perantara Komoditi menghubungkan pemasok dan pembeli melalui kemitraan bisnis komoditas yang profesional dan berkelanjutan.">
+  <title>Mitra Perantara Komoditi | Mitra Bisnis Komoditas</title>
   <style>
+    :root {
+      --green: #123d30;
+      --green2: #1d5944;
+      --gold: #c5a45b;
+      --cream: #f7f6ef;
+      --text: #263b32;
+      --muted: #718078;
+      --white: #fff;
+    }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      color: #183b30;
-      background: #f7f8f3;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--cream);
     }
+    a { text-decoration: none; }
+    .container { width: min(1120px, 88%); margin: auto; }
+
     header {
-      padding: 22px 8%;
-      background: #174d3b;
+      background: var(--green);
       color: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 15px #0002;
+    }
+    .navbar {
+      min-height: 76px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
+      gap: 20px;
     }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 14px;
+    .brand {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1.4;
     }
+    .brand span { color: var(--gold); }
+    nav { display: flex; flex-wrap: wrap; gap: 25px; }
+    nav a { color: white; font-size: 13px; }
+    nav a:hover { color: var(--gold); }
+
     .hero {
-      padding: 100px 10%;
-      background: #e9efdf;
+      background: linear-gradient(120deg, #123d30 0%, #1d5944 100%);
+      color: white;
+      padding: 105px 0 110px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      right: -100px;
+      top: -100px;
+      box-shadow: 0 0 0 55px #ffffff08, 0 0 0 110px #ffffff06;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
     .hero h1 {
-      font-size: clamp(36px, 5vw, 58px);
-      max-width: 750px;
-      line-height: 1.15;
+      max-width: 760px;
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.1;
+      margin: 22px 0;
     }
     .hero p {
-      max-width: 600px;
-      line-height: 1.8;
-      color: #53665c;
+      max-width: 620px;
+      color: #dce8df;
+      font-size: 16px;
+      line-height: 1.9;
     }
-    .button {
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .btn {
       display: inline-block;
-      background: #174d3b;
-      color: white;
-      padding: 14px 22px;
-      border-radius: 6px;
-      text-decoration: none;
-      margin-top: 15px;
+      padding: 15px 23px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: .2s;
     }
-    section { padding: 65px 10%; }
-    h2 { font-size: 30px; }
+    .btn-gold { background: var(--gold); color: #172e24; }
+    .btn-outline { border: 1px solid #ffffff80; color: white; }
+    .btn:hover { transform: translateY(-2px); opacity: .9; }
+
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin-bottom: 35px; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 39px); margin: 12px 0; color: var(--green); }
+    .section-head p, .about p { color: var(--muted); line-height: 1.9; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+    .about-panel {
+      background: #e8ecdf;
+      padding: 38px;
+      border-left: 4px solid var(--gold);
+      border-radius: 5px;
+    }
+    .about-panel h3 { color: var(--green); font-size: 23px; line-height: 1.5; }
+    .about-panel p { color: var(--muted); line-height: 1.8; }
+
+    .catalog { background: #fff; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
     .card {
       background: white;
-      padding: 25px;
-      border-radius: 10px;
-      border: 1px solid #e1e7dc;
+      padding: 29px;
+      border: 1px solid #e7e9e1;
+      border-radius: 8px;
+      transition: .2s;
     }
-    .card p { color: #66756c; line-height: 1.7; }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px #183b3012;
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #edf1e8;
+      border-radius: 8px;
+      font-size: 23px;
+    }
+    .card h3 { color: var(--green); margin: 20px 0 10px; }
+    .card p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+    .services { background: var(--cream); }
+    .process { background: var(--green); color: white; }
+    .process .section-head h2 { color: white; }
+    .process .section-head p { color: #d3dfd7; }
+    .process .card {
+      background: #ffffff0c;
+      border-color: #ffffff25;
+      color: white;
+    }
+    .process .card h3 { color: var(--gold); }
+    .process .card p { color: #d3dfd7; }
+    .step { color: var(--gold); font-size: 13px; font-weight: bold; letter-spacing: 2px; }
+
     .contact {
-      background: #174d3b;
-      color: white;
-    }
-    footer {
-      padding: 25px;
+      background: #e9eee4;
       text-align: center;
-      background: #102f27;
-      color: white;
     }
-    @media(max-width:600px) {
-      header { align-items: flex-start; }
-      nav { display: flex; flex-wrap: wrap; gap: 12px; }
-      nav a { margin: 0; }
-      .hero { padding: 65px 7%; }
-      section { padding: 50px 7%; }
+    .contact .section-head { margin: 0 auto 25px; }
+    .contact .section-head p { margin-bottom: 25px; }
+    .contact .btn { background: var(--green); color: white; }
+    .contact-note { font-size: 13px; color: var(--muted); margin-top: 17px; }
+
+    footer {
+      background: #0d2d23;
+      color: #d3dfd7;
+      padding: 30px 0;
+      font-size: 12px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width: 760px) {
+      .navbar { padding: 17px 0; align-items: flex-start; flex-direction: column; }
+      nav { gap: 15px; }
+      .hero { padding: 75px 0; }
+      .about-grid, .grid { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+      .about-grid { gap: 25px; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <strong>MITRA PERANTARA KOMODITI</strong>
-  <nav>
-    <a href="#tentang">Tentang</a>
-    <a href="#komoditas">Komoditas</a>
-    <a href="#layanan">Layanan</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
+  <div class="container navbar">
+    <div class="brand">MITRA PERANTARA <span>KOMODITI</span></div>
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#komoditas">Komoditas</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
 </header>
 
-<div class="hero">
-  <h1>Menghubungkan Peluang Bisnis Komoditas Indonesia</h1>
-  <p>
-    Mitra Perantara Komoditi membantu mempertemukan
-    pemasok dan pembeli melalui kemitraan bisnis
-    yang profesional, transparan, dan berkelanjutan.
-  </p>
-  <a class="button" href="#kontak">Hubungi Kami</a>
-</div>
+<main>
+  <section class="hero" id="beranda">
+    <div class="container">
+      <div class="eyebrow">Mitra Bisnis Komoditas</div>
+      <h1>Menghubungkan Peluang, Membangun Kemitraan.</h1>
+      <p>
+        Mitra Perantara Komoditi hadir untuk menjembatani kebutuhan
+        pemasok dan pembeli melalui komunikasi bisnis, penjajakan
+        kerja sama, serta koordinasi perdagangan komoditas.
+      </p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#kontak">Mulai Kerja Sama</a>
+        <a class="btn btn-outline" href="#komoditas">Jelajahi Komoditas</a>
+      </div>
+    </div>
+  </section>
 
-<section id="tentang">
-  <h2>Profil Perusahaan</h2>
-  <p>
-    Mitra Perantara Komoditi merupakan platform
-    penghubung antara pemasok dan pembeli komoditas.
-    Kami mendukung penjajakan kerja sama, komunikasi
-    bisnis, dan koordinasi kebutuhan perdagangan komoditas.
-  </p>
-</section>
+  <section id="tentang">
+    <div class="container about-grid">
+      <div class="about">
+        <div class="eyebrow">Tentang Kami</div>
+        <h2>Menjadi Penghubung dalam Peluang Perdagangan Komoditas</h2>
+        <p>
+          Mitra Perantara Komoditi merupakan mitra penghubung
+          antara pemasok dan calon pembeli komoditas. Kami mendukung
+          proses penjajakan kebutuhan, penyampaian informasi,
+          komunikasi, dan koordinasi awal kerja sama bisnis.
+        </p>
+        <p>
+          Kami mengutamakan komunikasi yang jelas, profesionalisme,
+          dan hubungan kemitraan yang berorientasi jangka panjang.
+        </p>
+      </div>
+      <div class="about-panel">
+        <h3>Kolaborasi yang tepat membuka peluang bisnis yang lebih luas.</h3>
+        <p>
+          Kami percaya bahwa hubungan bisnis yang baik dimulai dari
+          kebutuhan yang dipahami dan komunikasi yang terarah.
+        </p>
+      </div>
+    </div>
+  </section>
 
-<section id="komoditas">
-  <h2>Daftar Komoditas</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Hasil Pertanian</h3>
-      <p>Beras, jagung, dan berbagai hasil pertanian.</p>
+  <section class="catalog" id="komoditas">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Ruang Lingkup Komoditas</div>
+        <h2>Komoditas yang Kami Jajaki</h2>
+        <p>
+          Berikut kategori komoditas yang dapat menjadi ruang
+          penjajakan kebutuhan dan penawaran antara mitra.
+          Ketersediaan dan spesifikasi dikonfirmasi berdasarkan permintaan.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🌾</div>
+          <h3>Hasil Pertanian</h3>
+          <p>Beras, jagung, dan berbagai hasil pertanian lainnya.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌱</div>
+          <h3>Hasil Perkebunan</h3>
+          <p>Kopi, kakao, kelapa, dan komoditas perkebunan lainnya.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏭</div>
+          <h3>Bahan Baku Industri</h3>
+          <p>Penjajakan kebutuhan bahan baku untuk sektor industri.</p>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Perkebunan</h3>
-      <p>Kopi, kakao, kelapa, dan komoditas perkebunan.</p>
-    </div>
-    <div class="card">
-      <h3>Komoditas Industri</h3>
-      <p>Penjajakan kebutuhan bahan baku industri.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="layanan">
-  <h2>Layanan Kami</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Perantara Komoditas</h3>
-      <p>Mempertemukan pemasok dan calon pembeli.</p>
+  <section class="services" id="layanan">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Layanan Kami</div>
+        <h2>Dukungan untuk Kebutuhan Kemitraan Bisnis</h2>
+        <p>
+          Kami membantu menghubungkan informasi dan kebutuhan
+          para pelaku usaha dalam proses penjajakan kerja sama.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Perantara Komoditas</h3>
+          <p>Mempertemukan pemasok dengan calon pembeli sesuai kebutuhan yang diinformasikan.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>Penjajakan Kerja Sama</h3>
+          <p>Membantu komunikasi awal terkait spesifikasi, volume, dan penawaran komoditas.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔗</div>
+          <h3>Koordinasi Bisnis</h3>
+          <p>Mendukung koordinasi dan pertukaran informasi antara pihak-pihak terkait.</p>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Penjajakan Kerja Sama</h3>
-      <p>Membantu komunikasi kebutuhan dan penawaran.</p>
-    </div>
-    <div class="card">
-      <h3>Koordinasi Bisnis</h3>
-      <p>Mendukung proses komunikasi antarmitra.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="kontak" class="contact">
-  <h2>Hubungi Kami</h2>
-  <p>
-    Tertarik menjalin kerja sama?
-    Silakan hubungi tim Mitra Perantara Komoditi.
-  </p>
-  <a class="button" href="mailto:emailanda@example.com">
-    Kirim Email
-  </a>
-</section>
+  <section class="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Alur Kemitraan</div>
+        <h2>Proses Kerja Sama</h2>
+        <p>Penjajakan kerja sama dimulai dari komunikasi kebutuhan hingga koordinasi antarmitra.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="step">LANGKAH 01</div>
+          <h3>Sampaikan Kebutuhan</h3>
+          <p>Calon pemasok atau pembeli menyampaikan kebutuhan dan informasi komoditas.</p>
+        </div>
+        <div class="card">
+          <div class="step">LANGKAH 02</div>
+          <h3>Penjajakan</h3>
+          <p>Informasi kebutuhan dan penawaran dijajaki untuk menemukan kecocokan.</p>
+        </div>
+        <div class="card">
+          <div class="step">LANGKAH 03</div>
+          <h3>Koordinasi</h3>
+          <p>Para pihak melanjutkan komunikasi dan membahas kemungkinan kerja sama.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Hubungi Kami</div>
+        <h2>Mari Bangun Peluang Kerja Sama</h2>
+        <p>
+          Sampaikan kebutuhan komoditas atau informasi penawaran Anda.
+          Tim Mitra Perantara Komoditi siap menerima komunikasi awal
+          melalui WhatsApp.
+        </p>
+      </div>
+      <a class="btn" href="https://wa.me/6281292186889?text=Halo%20Mitra%20Perantara%20Komoditi%2C%20saya%20ingin%20menanyakan%20peluang%20kerja%20sama." target="_blank" rel="noopener noreferrer">
+        Hubungi melalui WhatsApp
+      </a>
+      <div class="contact-note">WhatsApp: +62 812-9218-6889</div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  © 2026 Mitra Perantara Komoditi
+  <div class="container footer-inner">
+    <div><strong>MITRA PERANTARA KOMODITI</strong></div>
+    <div>© 2026 Mitra Perantara Komoditi. Hak cipta dilindungi.</div>
+  </div>
 </footer>
 
 </body>
