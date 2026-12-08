@@ -1,0 +1,2 @@
+-- Legacy placeholder retained for repository history.
+-- The canonical database schema is created by 20261209000100_create_mpc_catalog.sql.
