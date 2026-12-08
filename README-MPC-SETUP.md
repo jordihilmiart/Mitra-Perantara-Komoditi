@@ -10,7 +10,7 @@ Website ini tetap berupa static site untuk Cloudflare Pages/Workers. File publik
 
 Proyek khusus Mitra Perantara Komoditi sudah tersedia. Jangan gunakan proyek Supabase lain untuk aplikasi ini.
 
-## Langkah konfigurasi setelah proyek Supabase khusus dibuat
+## Langkah aktivasi admin dan pengujian
 
 1. Database khusus sudah dibuat dan migrasi katalog telah diterapkan. File migrasi disimpan di repository untuk dokumentasi dan pengembangan berikutnya.
 2. Di Supabase Authentication, buat akun admin dengan email dan password milik pengelola.
