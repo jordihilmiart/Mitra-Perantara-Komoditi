@@ -5,6 +5,8 @@ Website ini tetap berupa static site untuk Cloudflare Pages/Workers. File publik
 - `public/admin.html`: dashboard login, kelola katalog, tinjau pengajuan pembeli dan penawaran pemasok.
 - `public/config.js`: URL proyek Supabase dan publishable key (boleh ada di browser; jangan pernah memasukkan secret/service_role key).
 - `supabase/migrations/20261209000100_create_mpc_catalog.sql`: skema tabel, RLS, dan seed 34 produk.\n- `supabase/migrations/20261209000200_add_admin_allowlist_api.sql`: pemeriksaan akses admin.
+- `supabase/migrations/20261209000300_consolidate_product_read_policy.sql`: konsolidasi kebijakan baca katalog.
+- `supabase/migrations/20261209000400_use_public_admin_allowlist.sql`: kebijakan admin katalog dan data masuk.
 
 ## Penting: gunakan proyek Supabase khusus
 
@@ -20,15 +22,7 @@ Proyek khusus Mitra Perantara Komoditi sudah tersedia. Jangan gunakan proyek Sup
    insert into public.mpc_admins (user_id)
    values ('GANTI_DENGAN_UUID_USER_ADMIN');
    ```
-5. Proyek sudah dikonfigurasi pada `public/config.js` menggunakan Project URL dan publishable key. Jangan mengganti key tersebut dengan secret/service_role key.
-6. Isi `public/config.js`:
-   ```js
-   window.MPC_CONFIG = {
-     supabaseUrl: "https://PROJECT_REF.supabase.co",
-     supabasePublishableKey: "sb_publishable_..."
-   };
-   ```
-   Publishable key aman untuk dipakai di browser karena akses dibatasi RLS. Jangan pernah memakai secret key atau service_role key di file publik.
+5. `public/config.js` sudah dikonfigurasi untuk project ini dengan publishable key. Jangan menggantinya dengan secret/service_role key.
 7. Deploy preview branch dan uji:
    - Pengunjung tanpa login hanya dapat melihat produk aktif.
    - Pengunjung dapat mengirim pengajuan pembeli dan penawaran pemasok.
