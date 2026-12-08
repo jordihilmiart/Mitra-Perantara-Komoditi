@@ -1,6 +1,6 @@
-// Public browser configuration. Only the Supabase project URL and publishable key belong here.
-// Never put a Supabase secret/service_role key in this file.
+// Supabase public client configuration for Mitra Perantara Komoditi.
+// Publishable keys are intended for browser use; never place a secret/service_role key here.
 window.MPC_CONFIG = {
-  supabaseUrl: "",
-  supabasePublishableKey: ""
+  supabaseUrl: "https://mjpemuovinbzwmtrerkp.supabase.co",
+  supabasePublishableKey: "sb_publishable_EDslqOZYkak1G3LiJBZ9xw_tSg4UKzK"
 };
